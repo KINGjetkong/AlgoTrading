@@ -1,0 +1,135 @@
+{
+  "candidate": {
+    "excerpt": "Read-only GitHub repository metadata candidate. No clone, install, or execution performed.",
+    "forbidden_actions": [
+      "execute_code",
+      "install_package",
+      "mutate_project"
+    ],
+    "id": "cand-74dcfb4159da",
+    "intelligence": {
+      "adoption": {
+        "score": 2,
+        "signals": [
+          "some_github_stars"
+        ]
+      },
+      "confidence": "medium",
+      "maintenance": {
+        "days_old": 330,
+        "label": "active",
+        "score": 15
+      },
+      "next_actions": [
+        "Verify license and usage constraints before copy/adapt or deployment.",
+        "Audit dependency manifests before adopting or copying code.",
+        "Confirm test coverage before relying on this implementation.",
+        "Review exact files/functions before copying or adapting any repository code.",
+        "No source-review copy/adapt surface has been approved.",
+        "No files were cloned, imported, installed, or executed.",
+        "Dependency manifests were found but vulnerabilities have not been audited.",
+        "Test surface was not observed or could not be inspected."
+      ],
+      "recommended_reuse_tier": "reference_only",
+      "risk_flags": [],
+      "rule": "Advisory only. No candidate becomes verified or reusable without source review and promotion.",
+      "score": 72,
+      "strengths": [
+        "Source URL policy passed.",
+        "No adapter-level risk flags were found.",
+        "Recent maintenance/update signal present.",
+        "some_github_stars",
+        "Documentation or description signal present.",
+        "Open issue count observed: 0.",
+        "Repository file surface was inspected through read-only metadata.",
+        "Dependency manifests observed for python."
+      ],
+      "weaknesses": [
+        "License is unknown.",
+        "Test surface was not observed.",
+        "CI workflow files were not observed."
+      ]
+    },
+    "metadata": {
+      "archived": false,
+      "created_at": "2026-01-14T22:45:14Z",
+      "default_branch": "main",
+      "dependency_security": "manifests_found_not_audited",
+      "description": "A project exploring market regime classification methoids using Hidden Markov Models (HMM) and Gaussian Mixture Models (GMM), enhanced by an entropy-gating post-model diagnostic layer to stabilise tranisitions and reduce noise in low-volatility periods, while minimising regime classification latency. ",
+      "disabled": false,
+      "file_surface": {
+        "ci_files": [],
+        "dependency_manifests": [
+          "requirements.txt"
+        ],
+        "docs_files": [
+          "README.md"
+        ],
+        "has_ci": false,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": false,
+        "inspection_scope": "recursive_tree",
+        "package_ecosystems": [
+          "python"
+        ],
+        "sample_files": [
+          "Market-Regime-Classifier.ipynb",
+          "README.md",
+          "requirements.txt"
+        ],
+        "security_files": [],
+        "test_file_samples": [],
+        "test_files_count": 0,
+        "total_files": 3,
+        "total_tree_items": 3,
+        "tree_error": "",
+        "tree_fetch_ok": true,
+        "tree_status": 200,
+        "tree_truncated": false
+      },
+      "forks": 0,
+      "has_readme": true,
+      "html_url": "https://github.com/Echobits06/Market-Regime-Classifier",
+      "is_template": false,
+      "language": "Jupyter Notebook",
+      "license": "unknown",
+      "metadata_fetch_ok": true,
+      "metadata_status": 200,
+      "open_issues_count": 0,
+      "owner": "Echobits06",
+      "private": false,
+      "pushed_at": "2026-01-15T01:26:04Z",
+      "repo": "Market-Regime-Classifier",
+      "stars": 1,
+      "topics": [],
+      "updated_at": "2026-07-27T21:37:13Z",
+      "watchers": 1
+    },
+    "missing_proof": [
+      "No source-review copy/adapt surface has been approved.",
+      "No files were cloned, imported, installed, or executed.",
+      "Dependency manifests were found but vulnerabilities have not been audited.",
+      "Test surface was not observed or could not be inspected.",
+      "License has not been verified."
+    ],
+    "policy": {
+      "api_metadata_performed": true,
+      "clone_performed": false,
+      "error": "",
+      "execution_performed": false,
+      "install_performed": false,
+      "ok": true,
+      "risk_flags": [],
+      "tree_metadata_performed": true
+    },
+    "recommended_reuse_tier": "reference_only",
+    "source_ref": "https://github.com/Echobits06/Market-Regime-Classifier",
+    "source_type": "github",
+    "title": "Echobits06/Market-Regime-Classifier"
+  },
+  "evidence_id": "ev-candidate-e0f106575a05",
+  "path": "/home/ubuntu/work/capability-atlas/data/evidence/ev-candidate-e0f106575a05.json",
+  "saved": true
+}

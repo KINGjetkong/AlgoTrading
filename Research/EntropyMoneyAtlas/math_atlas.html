@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Math Worth Pulling — information theory of money → trading engine</title>
+<style>
+  :root { --bg:#F4F7F9; --card:#FFFFFF; --ink:#15232F; --muted:#5B6B78; --line:#DCE4E9; --navy:#0C4A7A; --soft:#EAF1F6; --clay:#B93C2A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif; }
+  .topline { height:4px; background:var(--navy); position:fixed; top:0; left:0; right:0; z-index:20; }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:30px 40px 24px; }
+  h1 { font:600 31px/1.15 "Iowan Old Style",Georgia,serif; margin:0 0 8px; color:var(--navy); letter-spacing:-.3px; }
+  .sub { color:var(--muted); max-width:920px; margin:0; }
+  .paper { margin-top:18px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .p { background:var(--bg); border:1px solid var(--line); border-left:3px solid var(--navy); border-radius:8px; padding:12px 14px; }
+  .p b { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin-bottom:4px; }
+  .p span { font-size:13.5px; }
+  main { padding:26px 40px 60px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(520px,1fr)); gap:16px; }
+  .method { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px 16px; display:flex; flex-direction:column; }
+  .method.t-core { box-shadow:inset 0 3px 0 var(--navy); }
+  .mhead { display:flex; align-items:baseline; gap:10px; }
+  .num { font:600 13px/1 "SF Mono",ui-monospace,monospace; color:var(--muted); }
+  .mhead h3 { margin:0; font-size:17px; font-weight:650; flex:1; }
+  .tier { font-size:10.5px; font-weight:700; letter-spacing:.08em; padding:3px 8px; border-radius:5px; }
+  .t-core .tier { background:#E4EEF6; color:var(--navy); }
+  .t-useful .tier { background:#E7F1EA; color:#1F6B4A; }
+  .t-research .tier { background:#F3ECDC; color:#8A5A12; }
+  .t-bg .tier { background:#EEF1F3; color:var(--muted); }
+  .formula { background:#F7FAFB; border-left:3px solid var(--navy); border-radius:6px; padding:12px 14px; margin:12px 0 14px; }
+  .f { font:italic 17px/1.5 "Iowan Old Style",Georgia,serif; color:#0F2A3D; }
+  .f sub, .f sup { font-size:11px; }
+  .fs { font-size:11.5px; color:var(--muted); margin-top:5px; }
+  .row { display:flex; gap:12px; margin-bottom:8px; }
+  .lab { flex:0 0 106px; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding-top:2px; }
+  .row p { margin:0; font-size:13.5px; }
+  .watch .lab { color:var(--clay); }
+  .watch p { color:#4A3A36; }
+  .src { margin-top:auto; padding-top:10px; border-top:1px solid var(--line); font-size:11.5px; }
+  .src a { color:var(--muted); text-decoration:none; font-family:"SF Mono",ui-monospace,monospace; }
+  .src a:hover { color:var(--navy); text-decoration:underline; }
+  .note { margin-top:26px; font-size:12px; color:var(--muted); }
+  footer { padding:0 40px 46px; color:var(--muted); font-size:12px; }
+  @media (max-width:720px) { header,main,footer { padding-left:18px; padding-right:18px; } .grid { grid-template-columns:1fr; } .paper { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <h1>The math worth pulling</h1>
+  <p class="sub">Ten methods from 34 repos, stripped to the equations. No compliance column — this is inspiration for the engine: what each measure actually computes, and where it would sit in a 0DTE stack.</p>
+  <div class="paper">
+    <div class="p"><b>Claim 1 · price is compression</b><span>Price is a lossy compression of collective information. The compression error is measurable — that is what entropy estimates.</span></div>
+    <div class="p"><b>Claim 2 · crisis is information failure</b><span>Two crash types: entropy collapse (order) and entropy spike (disorder). Same price move, opposite trade response.</span></div>
+    <div class="p"><b>Claim 3 · money is memory</b><span>Money is the accounting record of a social group. The formal version is a balance-sheet matrix where every flow has a counterpart.</span></div>
+  </div>
+</header>
+<main>
+  <div class="grid">
+    <article class="method t-core">
+      <div class="mhead">
+        <span class="num">01</span>
+        <h3>Permutation entropy (Bandt–Pompe)</h3>
+        <span class="tier">CORE</span>
+      </div>
+      <div class="formula"><div class="f">H<sub>pe</sub> = − 1/ln(m!) · Σ<sub>π</sub> p(π) ln p(π)</div><div class="fs">π = ordinal patterns of length m (m = 3, delay = 1)</div></div>
+      <div class="row"><span class="lab">Measures</span><p>How much of the price path is deterministic ordering versus coin-flip randomness. 0 = perfectly ordered, 1 = random walk.</p></div>
+      <div class="row"><span class="lab">In your engine</span><p>Percentile-rank H<sub>pe</sub> over a trailing 200-bar window into a <em>Structure Rank</em>. Momentum setups only above the 70th percentile; mean-reversion only below the 30th. It is a no-trade filter, not a direction signal.</p></div>
+      <div class="row watch"><span class="lab">Watch</span><p>Bar-size sensitive. Compute it on the exact bar family you trade — a 1-min PE and a 5-min PE disagree by design.</p></div>
+      <div class="src"><a href="https://github.com/jayadevrana/pinescript-permutation-entropy-regime-indicator" target="_blank" rel="noopener">jayadevrana/pinescript-permutation-entropy-regime-indicator</a></div>
+    </article>
+    <article class="method t-core">
+      <div class="mhead">
+        <span class="num">02</span>
+        <h3>Transfer entropy</h3>
+        <span class="tier">CORE</span>
+      </div>
+      <div class="formula"><div class="f">TE<sub>X→Y</sub> = H(Y<sub>t+1</sub> | Y<sub>t</sub><sup>(k)</sup>) − H(Y<sub>t+1</sub> | Y<sub>t</sub><sup>(k)</sup>, X<sub>t</sub><sup>(l)</sup>)</div><div class="fs">histogram estimator on a ternary alphabet {−1, 0, +1}</div></div>
+      <div class="row"><span class="lab">Measures</span><p>Directional information flow: how much X's past reduces uncertainty about Y's next move, beyond Y's own past. Asymmetry = leadership.</p></div>
+      <div class="row"><span class="lab">In your engine</span><p>SPY→QQQ, QQQ→SPY, VIX→SPY, DXY→SPY on rolling windows. Net TE asymmetry becomes a validator gate — never a trigger.</p></div>
+      <div class="row watch"><span class="lab">Watch</span><p>TE is biased upward in finite samples — surrogate-test it. Their own out-of-sample run: entropy levels generalised across regimes, TE leadership did not.</p></div>
+      <div class="src"><a href="https://github.com/Wadoudo02/crypto-venue-entropy" target="_blank" rel="noopener">Wadoudo02/crypto-venue-entropy · src/entropy.py</a></div>
+    </article>
+    <article class="method t-core">
+      <div class="mhead">
+        <span class="num">03</span>
+        <h3>Selection entropy (conditional entropy of the next regime)</h3>
+        <span class="tier">CORE</span>
+      </div>
+      <div class="formula"><div class="f">SE = H(S<sub>t+1</sub> | X<sub>t</sub>) = Σ<sub>x</sub> p(x) Σ<sub>s</sub> −p(s|x) ln p(s|x)</div><div class="fs">X = return-pattern bin, S = next volatility regime</div></div>
+      <div class="row"><span class="lab">Measures</span><p>How much uncertainty about the next regime survives after you condition on today's pattern. Low SE = the pattern is informative. High SE = it is telling you nothing.</p></div>
+      <div class="row"><span class="lab">In your engine</span><p>A measured replacement for hand-tuned 'confidence' scores. Trade only when SE sits in its bottom tercile — the market is in a readable state.</p></div>
+      <div class="row watch"><span class="lab">Watch</span><p>The repo itself calls its implementation an illustrative proxy, not the research formulation. Binning choices dominate the output — test bin stability before trusting the level.</p></div>
+      <div class="src"><a href="https://github.com/Mioulin/selection-entropy-finance" target="_blank" rel="noopener">Mioulin/selection-entropy-finance · src/selection_entropy.py</a></div>
+    </article>
+    <article class="method t-core">
+      <div class="mhead">
+        <span class="num">04</span>
+        <h3>Wasserstein regime clustering + HMM</h3>
+        <span class="tier">CORE</span>
+      </div>
+      <div class="formula"><div class="f">W<sub>p</sub>(μ,ν) = ( inf<sub>γ∈Γ(μ,ν)</sub> ∫ |x−y|<sup>p</sup> dγ )<sup>1/p</sup> · P(z<sub>t</sub> | x<sub>1:t</sub>)</div><div class="fs">distributional distance + probabilistic state with transition persistence</div></div>
+      <div class="row"><span class="lab">Measures</span><p>Distance between whole return distributions rather than their means, plus a state machine that knows how sticky a regime is.</p></div>
+      <div class="row"><span class="lab">In your engine</span><p>Four states — trend, range, choppy, transitional — with a persistence governor that suppresses the flip-flopping that kills most 1-minute regime filters.</p></div>
+      <div class="row watch"><span class="lab">Watch</span><p>HMMs are path-dependent. Fit on a rolling window and freeze the parameters at session open so the state cannot rewrite its own history intraday.</p></div>
+      <div class="src"><a href="https://github.com/kratu/wess_hmm" target="_blank" rel="noopener">kratu/wess_hmm</a></div>
+    </article>
+    <article class="method t-useful">
+      <div class="mhead">
+        <span class="num">05</span>
+        <h3>Integrated autocorrelation time</h3>
+        <span class="tier">USEFUL</span>
+      </div>
+      <div class="formula"><div class="f">τ<sub>int</sub> = 1 + 2 Σ<sub>k=1</sub><sup>K</sup> ρ<sub>k</sub></div><div class="fs">ρ<sub>k</sub> = autocorrelation of returns at lag k</div></div>
+      <div class="row"><span class="lab">Measures</span><p>Critical slowing down — how long the system takes to forget a shock. It rises before regime shifts.</p></div>
+      <div class="row"><span class="lab">In your engine</span><p>A volatility throttle, not a direction call: when τ<sub>int</sub> clears its 90th percentile, their measured forward 30-minute vol ran 1.65× baseline. Size down automatically.</p></div>
+      <div class="row watch"><span class="lab">Watch</span><p>The window defines the signal. Use automatic windowing (Sokal) instead of a fixed K, or τ<sub>int</sub> will just track your parameter choice.</p></div>
+      <div class="src"><a href="https://github.com/Wadoudo02/crypto-venue-entropy" target="_blank" rel="noopener">Wadoudo02/crypto-venue-entropy</a></div>
+    </article>
+    <article class="method t-useful">
+      <div class="mhead">
+        <span class="num">06</span>
+        <h3>Entropy pooling (views as information constraints)</h3>
+        <span class="tier">USEFUL</span>
+      </div>
+      <div class="formula"><div class="f">q* = argmin<sub>q</sub> KL(q ‖ p)  s.t.  E<sub>q</sub>[g<sub>i</sub>] = v<sub>i</sub></div><div class="fs">p = prior distribution, g<sub>i</sub> = view function, v<sub>i</sub> = view value</div></div>
+      <div class="row"><span class="lab">Measures</span><p>How to update a prior with a view while adding the minimum possible information. Formalises 'a view is an information constraint'.</p></div>
+      <div class="row"><span class="lab">In your engine</span><p>Instead of stacking hard AND-gates that silently multiply to zero, express each signal as a soft view and reweight the distribution. This is the principled version of signal blending.</p></div>
+      <div class="row watch"><span class="lab">Watch</span><p>Infeasible or mutually inconsistent views make the solution degenerate. Check feasibility before you trust the weights.</p></div>
+      <div class="src"><a href="https://github.com/fortitudo-tech/fortitudo.tech" target="_blank" rel="noopener">fortitudo-tech/fortitudo.tech</a></div>
+    </article>
+    <article class="method t-research">
+      <div class="mhead">
+        <span class="num">07</span>
+        <h3>Koopman entropy production</h3>
+        <span class="tier">RESEARCH</span>
+      </div>
+      <div class="formula"><div class="f">λ<sub>k</sub> = e<sup>−(γ<sub>k</sub> + iω<sub>k</sub>)τ</sup> · Ṡ<sub>k</sub> = ω<sub>k</sub><sup>2</sup>A<sub>k</sub>/γ<sub>k</sub> · I(x) = Σ<sub>k</sub> σ<sub>k</sub>|u<sub>k</sub>(x) − v<sub>k</sub>(x)|<sup>2</sup></div><div class="fs">spectral gap Δ = |Re ln λ<sub>2</sub>| / τ  →  regime persistence ≥ 1/Δ days</div></div>
+      <div class="row"><span class="lab">Measures</span><p>Irreversibility — how far the market's dynamics sit from time-reversible. Complex eigenvalues are probability currents: it falls fast and recovers slowly, measured mode by mode.</p></div>
+      <div class="row"><span class="lab">In your engine</span><p>A regime half-life that is not a moving average. If Δ implies 5-day persistence, a 0DTE mean-reversion assumption is mis-specified before you write a line of code.</p></div>
+      <div class="row watch"><span class="lab">Watch</span><p>Built on daily data with a neural VAMPnet and no tests. Intraday use means retraining and a surrogate test — treat it as a research spike, not a dependency.</p></div>
+      <div class="src"><a href="https://github.com/keshavkrishnan08/koopman-entropy-production" target="_blank" rel="noopener">keshavkrishnan08/koopman-entropy-production</a></div>
+    </article>
+    <article class="method t-research">
+      <div class="mhead">
+        <span class="num">08</span>
+        <h3>Path signatures + maximum mean discrepancy</h3>
+        <span class="tier">RESEARCH</span>
+      </div>
+      <div class="formula"><div class="f">S(X) = (1, ∫dX, ∫∫dX⊗dX, …) · MMD<sup>2</sup> = ‖μ<sub>P</sub> − μ<sub>Q</sub>‖<sup>2</sup><sub>ℋ</sub></div><div class="fs">iterated integrals of the path, compared between path distributions</div></div>
+      <div class="row"><span class="lab">Measures</span><p>The shape of a path at every order, compared distribution-to-distribution — online regime detection with no model assumption.</p></div>
+      <div class="row"><span class="lab">In your engine</span><p>Detect 'this morning's path does not look like yesterday's' without hand-building features. A structural drift alarm for your feature layer.</p></div>
+      <div class="row watch"><span class="lab">Watch</span><p>Signature truncation level is the whole ballgame. Level 3–4 is usually enough intraday; higher levels mostly fit noise.</p></div>
+      <div class="src"><a href="https://github.com/issaz/signature-regime-detection" target="_blank" rel="noopener">issaz/signature-regime-detection</a></div>
+    </article>
+    <article class="method t-bg">
+      <div class="mhead">
+        <span class="num">09</span>
+        <h3>Persistent homology landscapes</h3>
+        <span class="tier">BACKGROUND</span>
+      </div>
+      <div class="formula"><div class="f">L<sub>p</sub>(λ) = ‖λ‖<sub>p</sub>  over the persistence landscape of H<sub>1</sub></div><div class="fs">Vietoris–Rips filtration on a rolling cloud of multi-index returns</div></div>
+      <div class="row"><span class="lab">Measures</span><p>Topological decoupling — how a multi-asset market came apart.</p></div>
+      <div class="row"><span class="lab">In your engine</span><p>Nothing predictive. Their own out-of-sample conclusion: the landscape measures decoupling, it does not forecast crashes.</p></div>
+      <div class="row watch"><span class="lab">Watch</span><p>This is the useful negative result. It saves you from building a crash predictor that only describes the crash after it happens.</p></div>
+      <div class="src"><a href="https://github.com/mirkovicdev/CRASH-LANDSCAPES" target="_blank" rel="noopener">mirkovicdev/CRASH-LANDSCAPES</a></div>
+    </article>
+    <article class="method t-bg">
+      <div class="mhead">
+        <span class="num">10</span>
+        <h3>Stock-flow consistency (money as memory)</h3>
+        <span class="tier">BACKGROUND</span>
+      </div>
+      <div class="formula"><div class="f">Σ<sub>i</sub> B<sub>ij</sub> = 0   for every sector column j</div><div class="fs">B = balance-sheet matrix; every flow has a counterpart</div></div>
+      <div class="row"><span class="lab">Measures</span><p>Money as a closed accounting system — the formal version of 'money is recorded information'. Sectoral balances sum to zero by construction.</p></div>
+      <div class="row"><span class="lab">In your engine</span><p>Not tradeable at a minutes horizon. It is the ontology: if money is memory, a liquidity crisis is a failure of the recording and clearing layer, not a price event.</p></div>
+      <div class="row watch"><span class="lab">Watch</span><p>Horizon mismatch: SFC models are quarterly. Borrow the framing, not the calibration.</p></div>
+      <div class="src"><a href="https://github.com/brianr747/SFC_models" target="_blank" rel="noopener">brianr747/SFC_models · AB-CE/abcFinance</a></div>
+    </article></div>
+  <p class="note">Tiers are build priority, not academic quality: <strong>CORE</strong> = port it now · <strong>USEFUL</strong> = port after the core validates · <strong>RESEARCH</strong> = spike it · <strong>BACKGROUND</strong> = read it, don't build it.</p>
+</main>
+<footer>Compiled 2026-12-10 from the Capability Atlas repo sweep (34 repos scored) · equations transcribed from each repo's README and source · not investment advice.</footer>
+</body>
+</html>

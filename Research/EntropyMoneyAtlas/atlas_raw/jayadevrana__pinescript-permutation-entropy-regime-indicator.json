@@ -1,0 +1,136 @@
+{
+  "candidate": {
+    "excerpt": "Read-only GitHub repository metadata candidate. No clone, install, or execution performed.",
+    "forbidden_actions": [
+      "execute_code",
+      "install_package",
+      "mutate_project"
+    ],
+    "id": "cand-b0cb8a2e1561",
+    "intelligence": {
+      "adoption": {
+        "score": 2,
+        "signals": [
+          "some_github_stars"
+        ]
+      },
+      "confidence": "high",
+      "maintenance": {
+        "days_old": 23,
+        "label": "active",
+        "score": 15
+      },
+      "next_actions": [
+        "Confirm test coverage before relying on this implementation.",
+        "Review exact files/functions before copying or adapting any repository code.",
+        "No source-review copy/adapt surface has been approved.",
+        "No files were cloned, imported, installed, or executed.",
+        "Dependency manifests were not observed or could not be inspected.",
+        "Test surface was not observed or could not be inspected."
+      ],
+      "recommended_reuse_tier": "copy_edit",
+      "risk_flags": [],
+      "rule": "Advisory only. No candidate becomes verified or reusable without source review and promotion.",
+      "score": 82,
+      "strengths": [
+        "Source URL policy passed.",
+        "License metadata present: MIT.",
+        "No adapter-level risk flags were found.",
+        "Recent maintenance/update signal present.",
+        "some_github_stars",
+        "Documentation or description signal present.",
+        "Open issue count observed: 0.",
+        "Repository file surface was inspected through read-only metadata."
+      ],
+      "weaknesses": [
+        "Dependency manifests were not observed.",
+        "Test surface was not observed.",
+        "CI workflow files were not observed."
+      ]
+    },
+    "metadata": {
+      "archived": false,
+      "created_at": "2026-07-18T14:13:57Z",
+      "default_branch": "main",
+      "dependency_security": "unknown",
+      "description": "Pine Script v6 indicator that classifies market regime using Bandt-Pompe permutation entropy: adaptive Structure Rank, drift bias, five regimes, bar coloring and dashboard. Original, MIT.",
+      "disabled": false,
+      "file_surface": {
+        "ci_files": [],
+        "dependency_manifests": [],
+        "docs_files": [
+          "README.md"
+        ],
+        "has_ci": false,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": false,
+        "inspection_scope": "recursive_tree",
+        "package_ecosystems": [],
+        "sample_files": [
+          ".gitignore",
+          "LICENSE",
+          "README.md",
+          "permutation_entropy_regime.pine"
+        ],
+        "security_files": [],
+        "test_file_samples": [],
+        "test_files_count": 0,
+        "total_files": 4,
+        "total_tree_items": 4,
+        "tree_error": "",
+        "tree_fetch_ok": true,
+        "tree_status": 200,
+        "tree_truncated": false
+      },
+      "forks": 0,
+      "has_readme": true,
+      "html_url": "https://github.com/jayadevrana/pinescript-permutation-entropy-regime-indicator",
+      "is_template": false,
+      "language": "",
+      "license": "MIT",
+      "metadata_fetch_ok": true,
+      "metadata_status": 200,
+      "open_issues_count": 0,
+      "owner": "jayadevrana",
+      "private": false,
+      "pushed_at": "2026-11-17T07:41:32Z",
+      "repo": "pinescript-permutation-entropy-regime-indicator",
+      "stars": 1,
+      "topics": [
+        "indicator",
+        "market-regime",
+        "permutation-entropy",
+        "pine-script-v6",
+        "pinescript",
+        "tradingview"
+      ],
+      "updated_at": "2026-11-17T07:35:12Z",
+      "watchers": 1
+    },
+    "missing_proof": [
+      "No source-review copy/adapt surface has been approved.",
+      "No files were cloned, imported, installed, or executed.",
+      "Dependency manifests were not observed or could not be inspected.",
+      "Test surface was not observed or could not be inspected."
+    ],
+    "policy": {
+      "api_metadata_performed": true,
+      "clone_performed": false,
+      "error": "",
+      "execution_performed": false,
+      "install_performed": false,
+      "ok": true,
+      "risk_flags": [],
+      "tree_metadata_performed": true
+    },
+    "recommended_reuse_tier": "copy_edit",
+    "source_ref": "https://github.com/jayadevrana/pinescript-permutation-entropy-regime-indicator",
+    "source_type": "github",
+    "title": "jayadevrana/pinescript-permutation-entropy-regime-indicator"
+  },
+  "evidence_id": "ev-candidate-a7fc34da09c4",
+  "path": "/home/ubuntu/work/capability-atlas/data/evidence/ev-candidate-a7fc34da09c4.json",
+  "saved": true
+}

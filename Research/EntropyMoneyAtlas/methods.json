@@ -1,0 +1,112 @@
+[
+  {
+    "id": "01",
+    "tier": "CORE",
+    "name": "Permutation entropy (Bandt\u2013Pompe)",
+    "formula": "Hpe = \u2212 1/ln(m!) \u00b7 \u03a3\u03c0 p(\u03c0) ln p(\u03c0)",
+    "notation": "\u03c0 = ordinal patterns of length m (m = 3, delay = 1)",
+    "measures": "How much of the price path is deterministic ordering versus coin-flip randomness. 0 = perfectly ordered, 1 = random walk.",
+    "use": "Percentile-rank Hpe over a trailing 200-bar window into a Structure Rank. Momentum setups only above the 70th percentile; mean-reversion only below the 30th. It is a no-trade filter, not a direction signal.",
+    "source_repo": "https://github.com/jayadevrana/pinescript-permutation-entropy-regime-indicator",
+    "watch": "Bar-size sensitive. Compute it on the exact bar family you trade \u2014 a 1-min PE and a 5-min PE disagree by design."
+  },
+  {
+    "id": "02",
+    "tier": "CORE",
+    "name": "Transfer entropy",
+    "formula": "TEX\u2192Y = H(Yt+1 | Yt(k)) \u2212 H(Yt+1 | Yt(k), Xt(l))",
+    "notation": "histogram estimator on a ternary alphabet {\u22121, 0, +1}",
+    "measures": "Directional information flow: how much X's past reduces uncertainty about Y's next move, beyond Y's own past. Asymmetry = leadership.",
+    "use": "SPY\u2192QQQ, QQQ\u2192SPY, VIX\u2192SPY, DXY\u2192SPY on rolling windows. Net TE asymmetry becomes a validator gate \u2014 never a trigger.",
+    "source_repo": "https://github.com/Wadoudo02/crypto-venue-entropy",
+    "watch": "TE is biased upward in finite samples \u2014 surrogate-test it. Their own out-of-sample run: entropy levels generalised across regimes, TE leadership did not."
+  },
+  {
+    "id": "03",
+    "tier": "CORE",
+    "name": "Selection entropy (conditional entropy of the next regime)",
+    "formula": "SE = H(St+1 | Xt) = \u03a3x p(x) \u03a3s \u2212p(s|x) ln p(s|x)",
+    "notation": "X = return-pattern bin, S = next volatility regime",
+    "measures": "How much uncertainty about the next regime survives after you condition on today's pattern. Low SE = the pattern is informative. High SE = it is telling you nothing.",
+    "use": "A measured replacement for hand-tuned 'confidence' scores. Trade only when SE sits in its bottom tercile \u2014 the market is in a readable state.",
+    "source_repo": "https://github.com/Mioulin/selection-entropy-finance",
+    "watch": "The repo itself calls its implementation an illustrative proxy, not the research formulation. Binning choices dominate the output \u2014 test bin stability before trusting the level."
+  },
+  {
+    "id": "04",
+    "tier": "CORE",
+    "name": "Wasserstein regime clustering + HMM",
+    "formula": "Wp(\u03bc,\u03bd) = ( inf\u03b3\u2208\u0393(\u03bc,\u03bd) \u222b |x\u2212y|p d\u03b3 )1/p \u00b7 P(zt | x1:t)",
+    "notation": "distributional distance + probabilistic state with transition persistence",
+    "measures": "Distance between whole return distributions rather than their means, plus a state machine that knows how sticky a regime is.",
+    "use": "Four states \u2014 trend, range, choppy, transitional \u2014 with a persistence governor that suppresses the flip-flopping that kills most 1-minute regime filters.",
+    "source_repo": "https://github.com/kratu/wess_hmm",
+    "watch": "HMMs are path-dependent. Fit on a rolling window and freeze the parameters at session open so the state cannot rewrite its own history intraday."
+  },
+  {
+    "id": "05",
+    "tier": "USEFUL",
+    "name": "Integrated autocorrelation time",
+    "formula": "\u03c4int = 1 + 2 \u03a3k=1K \u03c1k",
+    "notation": "\u03c1k = autocorrelation of returns at lag k",
+    "measures": "Critical slowing down \u2014 how long the system takes to forget a shock. It rises before regime shifts.",
+    "use": "A volatility throttle, not a direction call: when \u03c4int clears its 90th percentile, their measured forward 30-minute vol ran 1.65\u00d7 baseline. Size down automatically.",
+    "source_repo": "https://github.com/Wadoudo02/crypto-venue-entropy",
+    "watch": "The window defines the signal. Use automatic windowing (Sokal) instead of a fixed K, or \u03c4int will just track your parameter choice."
+  },
+  {
+    "id": "06",
+    "tier": "USEFUL",
+    "name": "Entropy pooling (views as information constraints)",
+    "formula": "q* = argminq KL(q \u2016 p)  s.t.  Eq[gi] = vi",
+    "notation": "p = prior distribution, gi = view function, vi = view value",
+    "measures": "How to update a prior with a view while adding the minimum possible information. Formalises 'a view is an information constraint'.",
+    "use": "Instead of stacking hard AND-gates that silently multiply to zero, express each signal as a soft view and reweight the distribution. This is the principled version of signal blending.",
+    "source_repo": "https://github.com/fortitudo-tech/fortitudo.tech",
+    "watch": "Infeasible or mutually inconsistent views make the solution degenerate. Check feasibility before you trust the weights."
+  },
+  {
+    "id": "07",
+    "tier": "RESEARCH",
+    "name": "Koopman entropy production",
+    "formula": "\u03bbk = e\u2212(\u03b3k + i\u03c9k)\u03c4 \u00b7 \u1e60k = \u03c9k2Ak/\u03b3k \u00b7 I(x) = \u03a3k \u03c3k|uk(x) \u2212 vk(x)|2",
+    "notation": "spectral gap \u0394 = |Re ln \u03bb2| / \u03c4  \u2192  regime persistence \u2265 1/\u0394 days",
+    "measures": "Irreversibility \u2014 how far the market's dynamics sit from time-reversible. Complex eigenvalues are probability currents: it falls fast and recovers slowly, measured mode by mode.",
+    "use": "A regime half-life that is not a moving average. If \u0394 implies 5-day persistence, a 0DTE mean-reversion assumption is mis-specified before you write a line of code.",
+    "source_repo": "https://github.com/keshavkrishnan08/koopman-entropy-production",
+    "watch": "Built on daily data with a neural VAMPnet and no tests. Intraday use means retraining and a surrogate test \u2014 treat it as a research spike, not a dependency."
+  },
+  {
+    "id": "08",
+    "tier": "RESEARCH",
+    "name": "Path signatures + maximum mean discrepancy",
+    "formula": "S(X) = (1, \u222bdX, \u222b\u222bdX\u2297dX, \u2026) \u00b7 MMD2 = \u2016\u03bcP \u2212 \u03bcQ\u20162\u210b",
+    "notation": "iterated integrals of the path, compared between path distributions",
+    "measures": "The shape of a path at every order, compared distribution-to-distribution \u2014 online regime detection with no model assumption.",
+    "use": "Detect 'this morning's path does not look like yesterday's' without hand-building features. A structural drift alarm for your feature layer.",
+    "source_repo": "https://github.com/issaz/signature-regime-detection",
+    "watch": "Signature truncation level is the whole ballgame. Level 3\u20134 is usually enough intraday; higher levels mostly fit noise."
+  },
+  {
+    "id": "09",
+    "tier": "BACKGROUND",
+    "name": "Persistent homology landscapes",
+    "formula": "Lp(\u03bb) = \u2016\u03bb\u2016p  over the persistence landscape of H1",
+    "notation": "Vietoris\u2013Rips filtration on a rolling cloud of multi-index returns",
+    "measures": "Topological decoupling \u2014 how a multi-asset market came apart.",
+    "use": "Nothing predictive. Their own out-of-sample conclusion: the landscape measures decoupling, it does not forecast crashes.",
+    "source_repo": "https://github.com/mirkovicdev/CRASH-LANDSCAPES",
+    "watch": "This is the useful negative result. It saves you from building a crash predictor that only describes the crash after it happens."
+  },
+  {
+    "id": "10",
+    "tier": "BACKGROUND",
+    "name": "Stock-flow consistency (money as memory)",
+    "formula": "\u03a3i Bij = 0   for every sector column j",
+    "notation": "B = balance-sheet matrix; every flow has a counterpart",
+    "measures": "Money as a closed accounting system \u2014 the formal version of 'money is recorded information'. Sectoral balances sum to zero by construction.",
+    "use": "Not tradeable at a minutes horizon. It is the ontology: if money is memory, a liquidity crisis is a failure of the recording and clearing layer, not a price event.",
+    "source_repo": "https://github.com/brianr747/SFC_models",
+    "watch": "Horizon mismatch: SFC models are quarterly. Borrow the framing, not the calibration."
+  }
+]

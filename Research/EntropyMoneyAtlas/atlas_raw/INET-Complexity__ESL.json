@@ -1,0 +1,207 @@
+{
+  "candidate": {
+    "excerpt": "Read-only GitHub repository metadata candidate. No clone, install, or execution performed.",
+    "forbidden_actions": [
+      "execute_code",
+      "install_package",
+      "mutate_project"
+    ],
+    "id": "cand-9ca38c6140ac",
+    "intelligence": {
+      "adoption": {
+        "score": 2,
+        "signals": [
+          "some_github_stars"
+        ]
+      },
+      "confidence": "high",
+      "maintenance": {
+        "days_old": 437,
+        "label": "somewhat_stale",
+        "score": 8
+      },
+      "next_actions": [
+        "Audit dependency manifests before adopting or copying code.",
+        "Review exact files/functions before copying or adapting any repository code.",
+        "No source-review copy/adapt surface has been approved.",
+        "No files were cloned, imported, installed, or executed.",
+        "Dependency manifests were found but vulnerabilities have not been audited."
+      ],
+      "recommended_reuse_tier": "copy_edit",
+      "risk_flags": [],
+      "rule": "Advisory only. No candidate becomes verified or reusable without source review and promotion.",
+      "score": 88,
+      "strengths": [
+        "Source URL policy passed.",
+        "License metadata present: Apache-2.0.",
+        "No adapter-level risk flags were found.",
+        "some_github_stars",
+        "Documentation or description signal present.",
+        "Open issue count observed: 3.",
+        "Repository file surface was inspected through read-only metadata.",
+        "Dependency manifests observed for python.",
+        "Test surface observed: 35 test-like files.",
+        "CI workflow files observed."
+      ],
+      "weaknesses": [
+        "Maintenance freshness appears somewhat_stale."
+      ]
+    },
+    "metadata": {
+      "archived": false,
+      "created_at": "2019-07-21T19:12:33Z",
+      "default_branch": "master",
+      "dependency_security": "manifests_found_not_audited",
+      "description": "​The Economic Simulation Library provides an extensive collection of tools to develop, test, analyse and calibrate economic and financial agent-based models. The library is designed to take advantage of different computer architectures. In order to facilitate rapid iteration during model development the library can use parallel computation. Economic models developed using the library can be deployed into large-scale distributed computing environments when working with large model instances and datasets and provides routines to set up large-scale sampling computations during the analysis and calibration process.",
+      "disabled": false,
+      "file_surface": {
+        "ci_files": [
+          ".github/workflows/python-integration-test_pypi.yml",
+          ".github/workflows/python-publish-pypi.yml",
+          ".github/workflows/python-publish-test_pypi.yml"
+        ],
+        "dependency_manifests": [
+          "pyproject.toml",
+          "requirements.txt"
+        ],
+        "docs_files": [
+          "README.md"
+        ],
+        "has_ci": true,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "inspection_scope": "recursive_tree",
+        "package_ecosystems": [
+          "python"
+        ],
+        "sample_files": [
+          ".clang-format",
+          ".github/workflows/python-integration-test_pypi.yml",
+          ".github/workflows/python-publish-pypi.yml",
+          ".github/workflows/python-publish-test_pypi.yml",
+          ".gitignore",
+          "CITATION.cff",
+          "CMakeLists.txt",
+          "LICENSE",
+          "README.md",
+          "esl.doxygen",
+          "esl/__init__.py",
+          "esl/agent.cpp",
+          "esl/agent.hpp",
+          "esl/algorithms.cpp",
+          "esl/algorithms.hpp",
+          "esl/computation/__init__.py",
+          "esl/computation/allocator.cpp",
+          "esl/computation/allocator.hpp",
+          "esl/computation/block_pool.cpp",
+          "esl/computation/block_pool.hpp",
+          "esl/computation/blocking_queue.cpp",
+          "esl/computation/blocking_queue.hpp",
+          "esl/computation/distributed/__init__.py",
+          "esl/computation/distributed/mpi_environment.cpp",
+          "esl/computation/distributed/mpi_environment.hpp",
+          "esl/computation/distributed/protocol.cpp",
+          "esl/computation/distributed/protocol.hpp",
+          "esl/computation/environment.cpp",
+          "esl/computation/environment.hpp",
+          "esl/computation/python_module_computation.hpp",
+          "esl/computation/thread_pool.cpp",
+          "esl/computation/thread_pool.hpp",
+          "esl/computation/timing.cpp",
+          "esl/computation/timing.hpp",
+          "esl/computation/type_code.hpp",
+          "esl/computation/type_marker.hpp",
+          "esl/data/__init__.py",
+          "esl/data/channel.cpp",
+          "esl/data/channel.hpp",
+          "esl/data/file.cpp"
+        ],
+        "security_files": [],
+        "test_file_samples": [
+          "test/shared_properties.cpp",
+          "test/shared_properties.hpp",
+          "test/shared_property_owner.cpp",
+          "test/shared_property_owner.hpp",
+          "test/test_agent.cpp",
+          "test/test_algorithms.cpp",
+          "test/test_automatically_differentiable_variable.cpp",
+          "test/test_avellaneda_stoikov.cpp",
+          "test/test_block_pool.cpp",
+          "test/test_communicator.cpp",
+          "test/test_cusip.cpp",
+          "test/test_entity.cpp",
+          "test/test_environment.cpp",
+          "test/test_exchange.cpp",
+          "test/test_fallback_mpi_environment.cpp",
+          "test/test_header.cpp",
+          "test/test_identity.cpp",
+          "test/test_isin.cpp",
+          "test/test_legal_entity.cpp",
+          "test/test_mathematics_interval.cpp",
+          "test/test_model_parallel.cpp",
+          "test/test_mpi_environment_parallel.cpp",
+          "test/test_order_book.cpp",
+          "test/test_owner.cpp",
+          "test/test_parameter.cpp"
+        ],
+        "test_files_count": 35,
+        "total_files": 350,
+        "total_tree_items": 382,
+        "tree_error": "",
+        "tree_fetch_ok": true,
+        "tree_status": 200,
+        "tree_truncated": false
+      },
+      "forks": 14,
+      "has_readme": true,
+      "html_url": "https://github.com/INET-Complexity/ESL",
+      "is_template": false,
+      "language": "C++",
+      "license": "Apache-2.0",
+      "metadata_fetch_ok": true,
+      "metadata_status": 200,
+      "open_issues_count": 3,
+      "owner": "INET-Complexity",
+      "private": false,
+      "pushed_at": "2025-09-30T06:47:39Z",
+      "repo": "ESL",
+      "stars": 82,
+      "topics": [
+        "agent-based-modeling",
+        "economic-models",
+        "economic-simulation",
+        "economic-simulation-library",
+        "economics",
+        "finance",
+        "financial-markets",
+        "scientific-computing"
+      ],
+      "updated_at": "2026-08-19T14:47:48Z",
+      "watchers": 82
+    },
+    "missing_proof": [
+      "No source-review copy/adapt surface has been approved.",
+      "No files were cloned, imported, installed, or executed.",
+      "Dependency manifests were found but vulnerabilities have not been audited."
+    ],
+    "policy": {
+      "api_metadata_performed": true,
+      "clone_performed": false,
+      "error": "",
+      "execution_performed": false,
+      "install_performed": false,
+      "ok": true,
+      "risk_flags": [],
+      "tree_metadata_performed": true
+    },
+    "recommended_reuse_tier": "copy_edit",
+    "source_ref": "https://github.com/INET-Complexity/ESL",
+    "source_type": "github",
+    "title": "INET-Complexity/ESL"
+  },
+  "evidence_id": "ev-candidate-6b8742027888",
+  "path": "/home/ubuntu/work/capability-atlas/data/evidence/ev-candidate-6b8742027888.json",
+  "saved": true
+}

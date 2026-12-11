@@ -1,0 +1,137 @@
+{
+  "candidate": {
+    "excerpt": "Read-only GitHub repository metadata candidate. No clone, install, or execution performed.",
+    "forbidden_actions": [
+      "execute_code",
+      "install_package",
+      "mutate_project"
+    ],
+    "id": "cand-3e718d1cb420",
+    "intelligence": {
+      "adoption": {
+        "score": 2,
+        "signals": [
+          "some_github_stars"
+        ]
+      },
+      "confidence": "low",
+      "maintenance": {
+        "days_old": 696,
+        "label": "somewhat_stale",
+        "score": 8
+      },
+      "next_actions": [
+        "Verify license and usage constraints before copy/adapt or deployment.",
+        "Inspect repository file surface before implementation planning.",
+        "Confirm test coverage before relying on this implementation.",
+        "Review exact files/functions before copying or adapting any repository code.",
+        "No source-review copy/adapt surface has been approved.",
+        "No files were cloned, imported, installed, or executed.",
+        "Dependency manifests were not observed or could not be inspected.",
+        "Test surface was not observed or could not be inspected."
+      ],
+      "recommended_reuse_tier": "reference_only",
+      "risk_flags": [],
+      "rule": "Advisory only. No candidate becomes verified or reusable without source review and promotion.",
+      "score": 54,
+      "strengths": [
+        "Source URL policy passed.",
+        "No adapter-level risk flags were found.",
+        "some_github_stars",
+        "Documentation or description signal present.",
+        "Open issue count observed: 3."
+      ],
+      "weaknesses": [
+        "License is unknown.",
+        "Maintenance freshness appears somewhat_stale.",
+        "Repository file surface was not inspected.",
+        "Dependency manifests were not observed.",
+        "Test surface was not observed.",
+        "CI workflow files were not observed."
+      ]
+    },
+    "metadata": {
+      "archived": false,
+      "created_at": "2018-11-23T20:21:50Z",
+      "default_branch": "master",
+      "dependency_security": "unknown",
+      "description": "Price response function and spread impact analysis in correlated financial markets",
+      "disabled": false,
+      "file_surface": {
+        "ci_files": [],
+        "dependency_manifests": [],
+        "docs_files": [],
+        "has_ci": false,
+        "has_dependabot": false,
+        "has_readme": false,
+        "has_security_policy": false,
+        "has_tests": false,
+        "inspection_scope": "bounded_contents_fallback",
+        "package_ecosystems": [],
+        "recursive_tree_error": "HTTP Error 403: rate limit exceeded",
+        "recursive_tree_fetch_ok": false,
+        "recursive_tree_status": null,
+        "sample_files": [],
+        "security_files": [],
+        "test_file_samples": [],
+        "test_files_count": 0,
+        "total_files": 0,
+        "total_tree_items": 0,
+        "tree_error": "HTTP Error 403: rate limit exceeded; HTTP Error 404: Not Found; HTTP Error 403: rate limit exceeded; HTTP Error 404: Not Found; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded",
+        "tree_fetch_ok": false,
+        "tree_status": null,
+        "tree_truncated": false
+      },
+      "forks": 4,
+      "has_readme": false,
+      "html_url": "https://github.com/juanhenao21/financial_response_spread_year",
+      "is_template": false,
+      "language": "Jupyter Notebook",
+      "license": "unknown",
+      "metadata_fetch_ok": true,
+      "metadata_status": 200,
+      "open_issues_count": 3,
+      "owner": "juanhenao21",
+      "private": false,
+      "pushed_at": "2025-01-13T17:11:03Z",
+      "repo": "financial_response_spread_year",
+      "stars": 15,
+      "topics": [
+        "econophysics",
+        "financial-data",
+        "market-analysis",
+        "market-microstructure",
+        "nasdaq-itch",
+        "nasdaq-taq",
+        "totalview-itch"
+      ],
+      "updated_at": "2025-12-21T05:18:25Z",
+      "watchers": 15
+    },
+    "missing_proof": [
+      "No source-review copy/adapt surface has been approved.",
+      "No files were cloned, imported, installed, or executed.",
+      "Dependency manifests were not observed or could not be inspected.",
+      "Test surface was not observed or could not be inspected.",
+      "GitHub file surface metadata fetch failed: HTTP Error 403: rate limit exceeded; HTTP Error 404: Not Found; HTTP Error 403: rate limit exceeded; HTTP Error 404: Not Found; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded",
+      "License has not been verified."
+    ],
+    "policy": {
+      "api_metadata_performed": true,
+      "clone_performed": false,
+      "error": "",
+      "execution_performed": false,
+      "install_performed": false,
+      "ok": true,
+      "risk_flags": [],
+      "tree_metadata_performed": false
+    },
+    "recommended_reuse_tier": "reference_only",
+    "source_ref": "https://github.com/juanhenao21/financial_response_spread_year",
+    "source_type": "github",
+    "title": "juanhenao21/financial_response_spread_year"
+  },
+  "evidence_id": "ev-candidate-68a69ec54de0",
+  "path": "/home/ubuntu/work/capability-atlas/data/evidence/ev-candidate-68a69ec54de0.json",
+  "saved": true
+}

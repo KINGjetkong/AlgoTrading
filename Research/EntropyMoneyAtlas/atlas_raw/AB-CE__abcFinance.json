@@ -1,0 +1,144 @@
+{
+  "candidate": {
+    "excerpt": "Read-only GitHub repository metadata candidate. No clone, install, or execution performed.",
+    "forbidden_actions": [
+      "execute_code",
+      "install_package",
+      "mutate_project"
+    ],
+    "id": "cand-cb7f625bac43",
+    "intelligence": {
+      "adoption": {
+        "score": 2,
+        "signals": [
+          "some_github_stars"
+        ]
+      },
+      "confidence": "medium",
+      "maintenance": {
+        "days_old": 1464,
+        "label": "stale",
+        "score": 2
+      },
+      "next_actions": [
+        "Confirm test coverage before relying on this implementation.",
+        "Review exact files/functions before copying or adapting any repository code.",
+        "No source-review copy/adapt surface has been approved.",
+        "No files were cloned, imported, installed, or executed.",
+        "Dependency manifests were not observed or could not be inspected.",
+        "Test surface was not observed or could not be inspected."
+      ],
+      "recommended_reuse_tier": "adapt_pattern",
+      "risk_flags": [],
+      "rule": "Advisory only. No candidate becomes verified or reusable without source review and promotion.",
+      "score": 69,
+      "strengths": [
+        "Source URL policy passed.",
+        "License metadata present: Apache-2.0.",
+        "No adapter-level risk flags were found.",
+        "some_github_stars",
+        "Documentation or description signal present.",
+        "Open issue count observed: 9.",
+        "Repository file surface was inspected through read-only metadata."
+      ],
+      "weaknesses": [
+        "Maintenance freshness appears stale.",
+        "Dependency manifests were not observed.",
+        "Test surface was not observed.",
+        "CI workflow files were not observed."
+      ]
+    },
+    "metadata": {
+      "archived": false,
+      "created_at": "2018-04-29T15:45:08Z",
+      "default_branch": "master",
+      "dependency_security": "unknown",
+      "description": "Agent-based computational Finance",
+      "disabled": false,
+      "file_surface": {
+        "ci_files": [],
+        "dependency_manifests": [],
+        "docs_files": [
+          "docs/Makefile",
+          "docs/accounting.rst",
+          "docs/conf.py",
+          "docs/contractAPI.rst",
+          "docs/index.rst",
+          "docs/make.bat"
+        ],
+        "has_ci": false,
+        "has_dependabot": false,
+        "has_readme": false,
+        "has_security_policy": false,
+        "has_tests": false,
+        "inspection_scope": "bounded_contents_fallback",
+        "package_ecosystems": [],
+        "recursive_tree_error": "HTTP Error 403: rate limit exceeded",
+        "recursive_tree_fetch_ok": false,
+        "recursive_tree_status": null,
+        "sample_files": [
+          "docs/Makefile",
+          "docs/accounting.rst",
+          "docs/conf.py",
+          "docs/contractAPI.rst",
+          "docs/index.rst",
+          "docs/make.bat"
+        ],
+        "security_files": [],
+        "test_file_samples": [],
+        "test_files_count": 0,
+        "total_files": 6,
+        "total_tree_items": 6,
+        "tree_error": "HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded",
+        "tree_fetch_ok": true,
+        "tree_status": 200,
+        "tree_truncated": false
+      },
+      "forks": 13,
+      "has_readme": false,
+      "html_url": "https://github.com/AB-CE/abcFinance",
+      "is_template": false,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "metadata_fetch_ok": true,
+      "metadata_status": 200,
+      "open_issues_count": 9,
+      "owner": "AB-CE",
+      "private": false,
+      "pushed_at": "2022-12-08T06:38:00Z",
+      "repo": "abcFinance",
+      "stars": 43,
+      "topics": [
+        "agent-based-modeling",
+        "economics",
+        "finance"
+      ],
+      "updated_at": "2026-06-02T22:33:08Z",
+      "watchers": 43
+    },
+    "missing_proof": [
+      "No source-review copy/adapt surface has been approved.",
+      "No files were cloned, imported, installed, or executed.",
+      "Dependency manifests were not observed or could not be inspected.",
+      "Test surface was not observed or could not be inspected.",
+      "Recursive GitHub tree metadata fetch fell back to bounded contents: HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded"
+    ],
+    "policy": {
+      "api_metadata_performed": true,
+      "clone_performed": false,
+      "error": "",
+      "execution_performed": false,
+      "install_performed": false,
+      "ok": true,
+      "risk_flags": [],
+      "tree_metadata_performed": true
+    },
+    "recommended_reuse_tier": "adapt_pattern",
+    "source_ref": "https://github.com/AB-CE/abcFinance",
+    "source_type": "github",
+    "title": "AB-CE/abcFinance"
+  },
+  "evidence_id": "ev-candidate-ebe783bbbc51",
+  "path": "/home/ubuntu/work/capability-atlas/data/evidence/ev-candidate-ebe783bbbc51.json",
+  "saved": true
+}

@@ -1,0 +1,125 @@
+{
+  "candidate": {
+    "excerpt": "Read-only GitHub repository metadata candidate. No clone, install, or execution performed.",
+    "forbidden_actions": [
+      "execute_code",
+      "install_package",
+      "mutate_project"
+    ],
+    "id": "cand-837464da003d",
+    "intelligence": {
+      "adoption": {
+        "score": 0,
+        "signals": []
+      },
+      "confidence": "low",
+      "maintenance": {
+        "days_old": null,
+        "label": "unknown",
+        "score": 0
+      },
+      "next_actions": [
+        "Verify license and usage constraints before copy/adapt or deployment.",
+        "Check release/update history before relying on this source.",
+        "Inspect repository file surface before implementation planning.",
+        "Confirm test coverage before relying on this implementation.",
+        "Review exact files/functions before copying or adapting any repository code.",
+        "No source-review copy/adapt surface has been approved.",
+        "No files were cloned, imported, installed, or executed.",
+        "Dependency manifests were not observed or could not be inspected.",
+        "Test surface was not observed or could not be inspected."
+      ],
+      "recommended_reuse_tier": "reference_only",
+      "risk_flags": [],
+      "rule": "Advisory only. No candidate becomes verified or reusable without source review and promotion.",
+      "score": 36,
+      "strengths": [
+        "Source URL policy passed.",
+        "No adapter-level risk flags were found."
+      ],
+      "weaknesses": [
+        "License is unknown.",
+        "Maintenance freshness is unknown.",
+        "Adoption signal is weak or unknown.",
+        "Documentation signal is weak or unknown.",
+        "Repository file surface was not inspected.",
+        "Dependency manifests were not observed.",
+        "Test surface was not observed.",
+        "CI workflow files were not observed."
+      ]
+    },
+    "metadata": {
+      "archived": null,
+      "created_at": null,
+      "default_branch": "HEAD",
+      "dependency_security": "unknown",
+      "description": "",
+      "disabled": null,
+      "file_surface": {
+        "ci_files": [],
+        "dependency_manifests": [],
+        "docs_files": [],
+        "has_ci": false,
+        "has_dependabot": false,
+        "has_readme": false,
+        "has_security_policy": false,
+        "has_tests": false,
+        "inspection_scope": "not_requested",
+        "package_ecosystems": [],
+        "sample_files": [],
+        "security_files": [],
+        "test_file_samples": [],
+        "test_files_count": 0,
+        "total_files": 0,
+        "total_tree_items": 0,
+        "tree_error": "repo metadata unavailable; file surface was not requested",
+        "tree_fetch_ok": false,
+        "tree_status": null,
+        "tree_truncated": false
+      },
+      "forks": null,
+      "has_readme": false,
+      "html_url": "https://github.com/theo-dim/regime_detection_ml",
+      "is_template": null,
+      "language": "",
+      "license": "unknown",
+      "metadata_fetch_ok": false,
+      "metadata_status": null,
+      "open_issues_count": null,
+      "owner": "theo-dim",
+      "private": null,
+      "pushed_at": null,
+      "repo": "regime_detection_ml",
+      "stars": null,
+      "topics": [],
+      "updated_at": null,
+      "watchers": null
+    },
+    "missing_proof": [
+      "No source-review copy/adapt surface has been approved.",
+      "No files were cloned, imported, installed, or executed.",
+      "Dependency manifests were not observed or could not be inspected.",
+      "Test surface was not observed or could not be inspected.",
+      "GitHub file surface metadata fetch failed: repo metadata unavailable; file surface was not requested",
+      "License has not been verified.",
+      "GitHub API metadata fetch failed: HTTP Error 403: rate limit exceeded"
+    ],
+    "policy": {
+      "api_metadata_performed": false,
+      "clone_performed": false,
+      "error": "HTTP Error 403: rate limit exceeded",
+      "execution_performed": false,
+      "install_performed": false,
+      "ok": true,
+      "risk_flags": [],
+      "tree_metadata_performed": false
+    },
+    "recommended_reuse_tier": "reference_only",
+    "source_ref": "https://github.com/theo-dim/regime_detection_ml",
+    "source_type": "github",
+    "title": "theo-dim/regime_detection_ml"
+  },
+  "evidence_id": "ev-candidate-5f0df8b36bcb",
+  "path": "/home/ubuntu/work/capability-atlas/data/evidence/ev-candidate-5f0df8b36bcb.json",
+  "saved": true
+}

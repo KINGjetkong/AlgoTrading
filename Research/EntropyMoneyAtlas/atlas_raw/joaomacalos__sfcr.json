@@ -1,0 +1,152 @@
+{
+  "candidate": {
+    "excerpt": "Read-only GitHub repository metadata candidate. No clone, install, or execution performed.",
+    "forbidden_actions": [
+      "execute_code",
+      "install_package",
+      "mutate_project"
+    ],
+    "id": "cand-6f04d6fb65f0",
+    "intelligence": {
+      "adoption": {
+        "score": 2,
+        "signals": [
+          "some_github_stars"
+        ]
+      },
+      "confidence": "medium",
+      "maintenance": {
+        "days_old": 427,
+        "label": "somewhat_stale",
+        "score": 8
+      },
+      "next_actions": [
+        "Verify license and usage constraints before copy/adapt or deployment.",
+        "Review exact files/functions before copying or adapting any repository code.",
+        "No source-review copy/adapt surface has been approved.",
+        "No files were cloned, imported, installed, or executed.",
+        "Dependency manifests were not observed or could not be inspected.",
+        "Recursive GitHub tree metadata fetch fell back to bounded contents: HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded"
+      ],
+      "recommended_reuse_tier": "reference_only",
+      "risk_flags": [],
+      "rule": "Advisory only. No candidate becomes verified or reusable without source review and promotion.",
+      "score": 70,
+      "strengths": [
+        "Source URL policy passed.",
+        "No adapter-level risk flags were found.",
+        "some_github_stars",
+        "Documentation or description signal present.",
+        "Open issue count observed: 8.",
+        "Repository file surface was inspected through read-only metadata.",
+        "Test surface observed: 2 test-like files.",
+        "CI workflow files observed."
+      ],
+      "weaknesses": [
+        "License is unknown.",
+        "Maintenance freshness appears somewhat_stale.",
+        "Dependency manifests were not observed."
+      ]
+    },
+    "metadata": {
+      "archived": false,
+      "created_at": "2020-10-21T11:48:53Z",
+      "default_branch": "main",
+      "dependency_security": "unknown",
+      "description": "Simulate Stock-Flow Consistent Models",
+      "disabled": false,
+      "file_surface": {
+        "ci_files": [
+          ".travis.yml",
+          ".github/workflows/R-CMD-check.yaml"
+        ],
+        "dependency_manifests": [],
+        "docs_files": [
+          "README.md"
+        ],
+        "has_ci": true,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "inspection_scope": "bounded_contents_fallback",
+        "package_ecosystems": [],
+        "recursive_tree_error": "HTTP Error 403: rate limit exceeded",
+        "recursive_tree_fetch_ok": false,
+        "recursive_tree_status": null,
+        "sample_files": [
+          ".Rbuildignore",
+          ".gitignore",
+          ".travis.yml",
+          "CRAN-SUBMISSION",
+          "DESCRIPTION",
+          "LICENSE",
+          "LICENSE.md",
+          "NAMESPACE",
+          "NEWS.md",
+          "README.Rmd",
+          "README.md",
+          "_pkgdown.yml",
+          "cran-comments.md",
+          "sfcr.Rproj",
+          "tests/",
+          ".github/.gitignore",
+          ".github/workflows/R-CMD-check.yaml",
+          "tests/testthat.R"
+        ],
+        "security_files": [],
+        "test_file_samples": [
+          "tests/",
+          "tests/testthat.R"
+        ],
+        "test_files_count": 2,
+        "total_files": 18,
+        "total_tree_items": 18,
+        "tree_error": "HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded",
+        "tree_fetch_ok": true,
+        "tree_status": 200,
+        "tree_truncated": false
+      },
+      "forks": 15,
+      "has_readme": true,
+      "html_url": "https://github.com/joaomacalos/sfcr",
+      "is_template": false,
+      "language": "R",
+      "license": "NOASSERTION",
+      "metadata_fetch_ok": true,
+      "metadata_status": 200,
+      "open_issues_count": 8,
+      "owner": "joaomacalos",
+      "private": false,
+      "pushed_at": "2025-10-09T21:10:05Z",
+      "repo": "sfcr",
+      "stars": 34,
+      "topics": [],
+      "updated_at": "2026-11-14T21:40:40Z",
+      "watchers": 34
+    },
+    "missing_proof": [
+      "No source-review copy/adapt surface has been approved.",
+      "No files were cloned, imported, installed, or executed.",
+      "Dependency manifests were not observed or could not be inspected.",
+      "Recursive GitHub tree metadata fetch fell back to bounded contents: HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded; HTTP Error 403: rate limit exceeded"
+    ],
+    "policy": {
+      "api_metadata_performed": true,
+      "clone_performed": false,
+      "error": "",
+      "execution_performed": false,
+      "install_performed": false,
+      "ok": true,
+      "risk_flags": [],
+      "tree_metadata_performed": true
+    },
+    "recommended_reuse_tier": "reference_only",
+    "source_ref": "https://github.com/joaomacalos/sfcr",
+    "source_type": "github",
+    "title": "joaomacalos/sfcr"
+  },
+  "evidence_id": "ev-candidate-758c6f865aed",
+  "path": "/home/ubuntu/work/capability-atlas/data/evidence/ev-candidate-758c6f865aed.json",
+  "saved": true
+}

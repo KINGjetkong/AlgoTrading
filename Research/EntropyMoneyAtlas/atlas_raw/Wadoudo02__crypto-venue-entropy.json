@@ -1,0 +1,179 @@
+{
+  "candidate": {
+    "excerpt": "Read-only GitHub repository metadata candidate. No clone, install, or execution performed.",
+    "forbidden_actions": [
+      "execute_code",
+      "install_package",
+      "mutate_project"
+    ],
+    "id": "cand-86a7eb6165c5",
+    "intelligence": {
+      "adoption": {
+        "score": 0,
+        "signals": []
+      },
+      "confidence": "high",
+      "maintenance": {
+        "days_old": 233,
+        "label": "active",
+        "score": 15
+      },
+      "next_actions": [
+        "Audit dependency manifests before adopting or copying code.",
+        "Review exact files/functions before copying or adapting any repository code.",
+        "No source-review copy/adapt surface has been approved.",
+        "No files were cloned, imported, installed, or executed.",
+        "Dependency manifests were found but vulnerabilities have not been audited."
+      ],
+      "recommended_reuse_tier": "copy_edit",
+      "risk_flags": [],
+      "rule": "Advisory only. No candidate becomes verified or reusable without source review and promotion.",
+      "score": 88,
+      "strengths": [
+        "Source URL policy passed.",
+        "License metadata present: MIT.",
+        "No adapter-level risk flags were found.",
+        "Recent maintenance/update signal present.",
+        "Documentation or description signal present.",
+        "Open issue count observed: 0.",
+        "Repository file surface was inspected through read-only metadata.",
+        "Dependency manifests observed for python.",
+        "Test surface observed: 11 test-like files."
+      ],
+      "weaknesses": [
+        "Adoption signal is weak or unknown.",
+        "CI workflow files were not observed."
+      ]
+    },
+    "metadata": {
+      "archived": false,
+      "created_at": "2026-02-07T14:06:49Z",
+      "default_branch": "main",
+      "dependency_security": "manifests_found_not_audited",
+      "description": "Applying Shannon entropy, transfer entropy, and phase transition detection from statistical mechanics to quantify cross-venue information flow and regime shifts in crypto perpetual futures markets.",
+      "disabled": false,
+      "file_surface": {
+        "ci_files": [],
+        "dependency_manifests": [
+          "pyproject.toml",
+          "requirements.txt"
+        ],
+        "docs_files": [
+          "README.md",
+          "outputs/llm_reports/README.md"
+        ],
+        "has_ci": false,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "inspection_scope": "recursive_tree",
+        "package_ecosystems": [
+          "python"
+        ],
+        "sample_files": [
+          ".gitignore",
+          "LICENSE",
+          "README.md",
+          "notebooks/01_data_acquisition.ipynb",
+          "notebooks/02_exploratory_analysis.ipynb",
+          "notebooks/03_entropy_analysis.ipynb",
+          "notebooks/04_phase_transitions.ipynb",
+          "notebooks/05_metastability.ipynb",
+          "notebooks/06_synthesis.ipynb",
+          "notebooks/07_out_of_sample_validation.ipynb",
+          "notebooks/08_signal_backtesting.ipynb",
+          "notebooks/09_llm_market_interpreter.ipynb",
+          "outputs/figures/02_correlation_vs_frequency.png",
+          "outputs/figures/02_cross_correlation_lead_lag.png",
+          "outputs/figures/02_intraday_trade_count.png",
+          "outputs/figures/02_spread_vs_volatility.png",
+          "outputs/figures/02_trade_sign_acf.png",
+          "outputs/figures/02_trade_size_ccdf.png",
+          "outputs/figures/03_entropy_vs_volatility_binance.png",
+          "outputs/figures/03_entropy_vs_volatility_bybit.png",
+          "outputs/figures/03_mutual_information_lag.png",
+          "outputs/figures/03_net_transfer_entropy.png",
+          "outputs/figures/03_rolling_transfer_entropy.png",
+          "outputs/figures/03_shannon_entropy_comparison.png",
+          "outputs/figures/03_shannon_entropy_timeseries.png",
+          "outputs/figures/03_volume_weighted_entropy_binance.png",
+          "outputs/figures/03_volume_weighted_entropy_bybit.png",
+          "outputs/figures/04_correlation_length.png",
+          "outputs/figures/04_entropy_discontinuities.png",
+          "outputs/figures/04_regime_classification.png",
+          "outputs/figures/04_temperature_order_parameter.png",
+          "outputs/figures/04_temperature_order_parameter_30min.png",
+          "outputs/figures/04_temperature_order_parameter_5min.png",
+          "outputs/figures/05_dwell_time_distribution.png",
+          "outputs/figures/05_free_energy_landscape.png",
+          "outputs/figures/05_kramers_test.png",
+          "outputs/figures/05_metastable_levels.png",
+          "outputs/figures/05_support_resistance_comparison.png",
+          "outputs/figures/06_correlation_dwell_scatter.png",
+          "outputs/figures/06_crash_comparison.png"
+        ],
+        "security_files": [],
+        "test_file_samples": [
+          "tests/__init__.py",
+          "tests/conftest.py",
+          "tests/test_backtesting.py",
+          "tests/test_data.py",
+          "tests/test_entropy.py",
+          "tests/test_llm_interpreter.py",
+          "tests/test_metastability.py",
+          "tests/test_microstructure.py",
+          "tests/test_phase_transitions.py",
+          "tests/test_signals.py",
+          "tests/test_visualisation.py"
+        ],
+        "test_files_count": 11,
+        "total_files": 82,
+        "total_tree_items": 89,
+        "tree_error": "",
+        "tree_fetch_ok": true,
+        "tree_status": 200,
+        "tree_truncated": false
+      },
+      "forks": 0,
+      "has_readme": true,
+      "html_url": "https://github.com/Wadoudo02/crypto-venue-entropy",
+      "is_template": false,
+      "language": "Jupyter Notebook",
+      "license": "MIT",
+      "metadata_fetch_ok": true,
+      "metadata_status": 200,
+      "open_issues_count": 0,
+      "owner": "Wadoudo02",
+      "private": false,
+      "pushed_at": "2026-04-21T13:12:00Z",
+      "repo": "crypto-venue-entropy",
+      "stars": 0,
+      "topics": [],
+      "updated_at": "2026-04-21T13:12:04Z",
+      "watchers": 0
+    },
+    "missing_proof": [
+      "No source-review copy/adapt surface has been approved.",
+      "No files were cloned, imported, installed, or executed.",
+      "Dependency manifests were found but vulnerabilities have not been audited."
+    ],
+    "policy": {
+      "api_metadata_performed": true,
+      "clone_performed": false,
+      "error": "",
+      "execution_performed": false,
+      "install_performed": false,
+      "ok": true,
+      "risk_flags": [],
+      "tree_metadata_performed": true
+    },
+    "recommended_reuse_tier": "copy_edit",
+    "source_ref": "https://github.com/Wadoudo02/crypto-venue-entropy",
+    "source_type": "github",
+    "title": "Wadoudo02/crypto-venue-entropy"
+  },
+  "evidence_id": "ev-candidate-8f28d152a7a6",
+  "path": "/home/ubuntu/work/capability-atlas/data/evidence/ev-candidate-8f28d152a7a6.json",
+  "saved": true
+}

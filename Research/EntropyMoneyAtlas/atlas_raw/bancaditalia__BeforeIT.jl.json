@@ -1,0 +1,212 @@
+{
+  "candidate": {
+    "excerpt": "Read-only GitHub repository metadata candidate. No clone, install, or execution performed.",
+    "forbidden_actions": [
+      "execute_code",
+      "install_package",
+      "mutate_project"
+    ],
+    "id": "cand-3b3d7131a1d6",
+    "intelligence": {
+      "adoption": {
+        "score": 6,
+        "signals": [
+          "moderate_github_star_count"
+        ]
+      },
+      "confidence": "high",
+      "maintenance": {
+        "days_old": 29,
+        "label": "active",
+        "score": 15
+      },
+      "next_actions": [
+        "Review exact files/functions before copying or adapting any repository code.",
+        "No source-review copy/adapt surface has been approved.",
+        "No files were cloned, imported, installed, or executed.",
+        "Dependency manifests were not observed or could not be inspected."
+      ],
+      "recommended_reuse_tier": "copy_edit",
+      "risk_flags": [],
+      "rule": "Advisory only. No candidate becomes verified or reusable without source review and promotion.",
+      "score": 92,
+      "strengths": [
+        "Source URL policy passed.",
+        "License metadata present: Apache-2.0.",
+        "No adapter-level risk flags were found.",
+        "Recent maintenance/update signal present.",
+        "moderate_github_star_count",
+        "Documentation or description signal present.",
+        "Open issue count observed: 9.",
+        "Repository file surface was inspected through read-only metadata.",
+        "Test surface observed: 51 test-like files.",
+        "CI workflow files observed.",
+        "Dependabot configuration observed."
+      ],
+      "weaknesses": [
+        "Dependency manifests were not observed."
+      ]
+    },
+    "metadata": {
+      "archived": false,
+      "created_at": "2024-04-18T10:03:34Z",
+      "default_branch": "main",
+      "dependency_security": "unknown",
+      "description": "High-Performance Agent-Based Macroeconomics Made Easy",
+      "disabled": false,
+      "file_surface": {
+        "ci_files": [
+          ".github/workflows/CompatHelper.yml",
+          ".github/workflows/doccleanup.yml",
+          ".github/workflows/documentation.yml",
+          ".github/workflows/test.yml"
+        ],
+        "dependency_manifests": [],
+        "docs_files": [
+          "README.md",
+          "docs/Project.toml",
+          "docs/logo/logo_black_text.png",
+          "docs/logo/logo_white_text.png",
+          "docs/make.jl",
+          "docs/src/api.md",
+          "docs/src/assets/logo.png",
+          "docs/src/index.md"
+        ],
+        "has_ci": true,
+        "has_dependabot": true,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "inspection_scope": "recursive_tree",
+        "package_ecosystems": [],
+        "sample_files": [
+          ".gitattributes",
+          ".github/dependabot.yml",
+          ".github/workflows/CompatHelper.yml",
+          ".github/workflows/doccleanup.yml",
+          ".github/workflows/documentation.yml",
+          ".github/workflows/test.yml",
+          ".gitignore",
+          ".pre-commit-config.yaml",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "NEWS.md",
+          "Project.toml",
+          "README.md",
+          "benchmark/benchmark_plot.png",
+          "benchmark/benchmark_plot_1_10.png",
+          "benchmark/benchmark_scalability.sh",
+          "data/austria/initial_conditions/2010Q1.jld2",
+          "data/austria/initial_conditions/2010Q1.mat",
+          "data/austria/parameters/2010Q1.jld2",
+          "data/austria/parameters/2010Q1.mat",
+          "data/italy/abm_predictions/2010Q1.jld2",
+          "data/italy/calibration/calibration/2010Q1.jld2",
+          "data/italy/calibration/calibration/2010Q1.mat",
+          "data/italy/calibration/data/1996.jld2",
+          "data/italy/calibration/data/1996.mat",
+          "data/italy/calibration/ea/1996.jld2",
+          "data/italy/calibration/ea/1996.mat",
+          "data/italy/calibration/figaro/2010.jld2",
+          "data/italy/calibration/figaro/2010.mat",
+          "data/italy/initial_conditions/2010Q1.jld2",
+          "data/italy/parameters/2010Q1.jld2",
+          "data/italy/simulations/2010Q1.jld2",
+          "data/steady_state/initial_conditions/2010Q1.jld2",
+          "data/steady_state/initial_conditions/2010Q1.mat",
+          "data/steady_state/parameters/2010Q1.jld2",
+          "data/steady_state/parameters/2010Q1.mat",
+          "docs/Project.toml",
+          "docs/logo/logo_black_text.png",
+          "docs/logo/logo_white_text.png",
+          "docs/make.jl"
+        ],
+        "security_files": [
+          ".github/dependabot.yml"
+        ],
+        "test_file_samples": [
+          "test/Project.toml",
+          "test/accounting_identities.jl",
+          "test/agent_actions/bank.jl",
+          "test/agent_actions/central_bank.jl",
+          "test/agent_actions/estimations.jl",
+          "test/agent_actions/firms.jl",
+          "test/calibration_script.jl",
+          "test/deterministic/2010Q1.jld2",
+          "test/deterministic/deterministic_ouput_t1_t5.jl",
+          "test/deterministic/epsilon.jl",
+          "test/deterministic/initialize_deterministic.jl",
+          "test/deterministic/make_model_deterministic.jl",
+          "test/deterministic/one_epoch_deterministic.jl",
+          "test/deterministic/one_run_deterministic.jl",
+          "test/deterministic/prediction_pipeline.jl",
+          "test/deterministic/runtests_deterministic.jl",
+          "test/markets/search_and_matching.jl",
+          "test/matlab_code/detabm.m",
+          "test/matlab_code/init_vars_bank.mat",
+          "test/matlab_code/init_vars_firms.mat",
+          "test/matlab_code/init_vars_households.mat",
+          "test/matlab_code/italy_calibration/initial_conditions/2010Q1.mat",
+          "test/matlab_code/italy_calibration/parameters/2010Q1.mat",
+          "test/matlab_code/main.m",
+          "test/matlab_code/output_t1.mat"
+        ],
+        "test_files_count": 51,
+        "total_files": 178,
+        "total_tree_items": 229,
+        "tree_error": "",
+        "tree_fetch_ok": true,
+        "tree_status": 200,
+        "tree_truncated": false
+      },
+      "forks": 24,
+      "has_readme": true,
+      "html_url": "https://github.com/bancaditalia/BeforeIT.jl",
+      "is_template": false,
+      "language": "Julia",
+      "license": "Apache-2.0",
+      "metadata_fetch_ok": true,
+      "metadata_status": 200,
+      "open_issues_count": 9,
+      "owner": "bancaditalia",
+      "private": false,
+      "pushed_at": "2026-11-11T19:50:19Z",
+      "repo": "BeforeIT.jl",
+      "stars": 131,
+      "topics": [
+        "abm",
+        "agent-based-modeling",
+        "behavioural-economics",
+        "computational-economics",
+        "economics",
+        "julia",
+        "macroeconomics",
+        "simulation"
+      ],
+      "updated_at": "2026-12-06T14:19:05Z",
+      "watchers": 131
+    },
+    "missing_proof": [
+      "No source-review copy/adapt surface has been approved.",
+      "No files were cloned, imported, installed, or executed.",
+      "Dependency manifests were not observed or could not be inspected."
+    ],
+    "policy": {
+      "api_metadata_performed": true,
+      "clone_performed": false,
+      "error": "",
+      "execution_performed": false,
+      "install_performed": false,
+      "ok": true,
+      "risk_flags": [],
+      "tree_metadata_performed": true
+    },
+    "recommended_reuse_tier": "copy_edit",
+    "source_ref": "https://github.com/bancaditalia/BeforeIT.jl",
+    "source_type": "github",
+    "title": "bancaditalia/BeforeIT.jl"
+  },
+  "evidence_id": "ev-candidate-9afba0a1cba4",
+  "path": "/home/ubuntu/work/capability-atlas/data/evidence/ev-candidate-9afba0a1cba4.json",
+  "saved": true
+}
